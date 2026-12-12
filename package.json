@@ -1,0 +1,26 @@
+{
+  "name": "canaryhook-x402",
+  "version": "1.0.0",
+  "description": "Zero-dependency $0.001 x402 Settlement Canary, Stripe/GitHub/Slack/Svix Webhook Signature Verifier, and GitHub Repo Supply-Chain Honeypot Scanner via Base USDC & MCP.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "canaryhook-x402": "bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "x402-canary",
+    "webhook-signature",
+    "github-trust-scan",
+    "supply-chain-security",
+    "hmac-sha256",
+    "mcp",
+    "x402",
+    "usdc",
+    "ai-agent"
+  ],
+  "license": "MIT"
+}
