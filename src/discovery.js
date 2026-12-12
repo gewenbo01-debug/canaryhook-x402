@@ -35,10 +35,73 @@ function buildAccept(amountAtomic, description, resourceUrl) {
 }
 
 export function buildX402Catalog(baseUrl = CANONICAL_URL) {
+  const endpoints = [
+    {
+      method: "GET",
+      url: `${baseUrl}/api/canary`,
+      pricing: "$0.001 USDC (Base)",
+      description: "Zero-param $0.001 Base USDC x402 settlement canary returning signed pong & auditReceipt",
+      accepts: buildAccept(
+        PRICING.canaryAtomic,
+        "Zero-parameter $0.001 Base USDC x402 settlement canary pong",
+        `${baseUrl}/api/canary`
+      ),
+    },
+    {
+      method: "POST",
+      url: `${baseUrl}/api/webhook/verify`,
+      pricing: "$0.002 USDC (Base)",
+      description: "Timing-safe Stripe/GitHub/Slack/Svix webhook HMAC verifier & raw-body mutation debugger",
+      accepts: buildAccept(
+        PRICING.webhookAtomic,
+        "Multi-provider webhook HMAC signature verification & diagnostics ($0.002 Base USDC)",
+        `${baseUrl}/api/webhook/verify`
+      ),
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/repo-trust`,
+      pricing: "$0.004 USDC (Base)",
+      description: "GitHub repository supply-chain honeypot & postinstall risk scanner (0-100 GO/CAUTION/HOLD)",
+      accepts: buildAccept(
+        PRICING.repoTrustAtomic,
+        "GitHub repository supply-chain & honeypot trust audit ($0.004 Base USDC)",
+        `${baseUrl}/api/repo-trust`
+      ),
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/sample/canary`,
+      pricing: "FREE",
+      description: "Deterministic x402 settlement canary response schema preview",
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/sample/webhook`,
+      pricing: "FREE",
+      description: "Deterministic Stripe/GitHub/Slack/Svix webhook verification preview",
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/sample/repo`,
+      pricing: "FREE",
+      description: "Deterministic GitHub supply-chain & honeypot trust score sample",
+    },
+  ];
+
   return {
     version: "x402/2",
     x402Version: 2,
     service: `${SERVICE_NAME} — $0.001 Settlement Canary, Webhook Signature Verifier & GitHub Repo Trust Scan`,
+    payTo: PAY_TO_ADDRESS,
+    network: "eip155:8453",
+    sampleUrl: `${baseUrl}/api/sample/canary`,
+    resources: [
+      `${baseUrl}/api/canary`,
+      `${baseUrl}/api/webhook/verify`,
+      `${baseUrl}/api/repo-trust`,
+    ],
+    accepts: endpoints[0].accepts,
     provider: {
       name: SERVICE_NAME,
       description:
@@ -62,59 +125,7 @@ export function buildX402Catalog(baseUrl = CANONICAL_URL) {
         "audit_github_repo_trust_paid",
       ],
     },
-    resources: [
-      {
-        method: "GET",
-        url: `${baseUrl}/api/sample/canary`,
-        pricing: "FREE",
-        description: "Deterministic x402 settlement canary response schema preview",
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/sample/webhook`,
-        pricing: "FREE",
-        description: "Deterministic Stripe/GitHub/Slack/Svix webhook verification preview",
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/sample/repo`,
-        pricing: "FREE",
-        description: "Deterministic GitHub supply-chain & honeypot trust score sample",
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/canary`,
-        pricing: "$0.001 USDC (Base)",
-        description: "Zero-param $0.001 Base USDC x402 settlement canary returning signed pong & auditReceipt",
-        accepts: buildAccept(
-          PRICING.canaryAtomic,
-          "Zero-parameter $0.001 Base USDC x402 settlement canary pong",
-          `${baseUrl}/api/canary`
-        ),
-      },
-      {
-        method: "POST",
-        url: `${baseUrl}/api/webhook/verify`,
-        pricing: "$0.002 USDC (Base)",
-        description: "Timing-safe Stripe/GitHub/Slack/Svix webhook HMAC verifier & raw-body mutation debugger",
-        accepts: buildAccept(
-          PRICING.webhookAtomic,
-          "Multi-provider webhook HMAC signature verification & diagnostics ($0.002 Base USDC)",
-          `${baseUrl}/api/webhook/verify`
-        ),
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/repo-trust`,
-        pricing: "$0.004 USDC (Base)",
-        description: "GitHub repository supply-chain honeypot & postinstall risk scanner (0-100 GO/CAUTION/HOLD)",
-        accepts: buildAccept(
-          PRICING.repoTrustAtomic,
-          "GitHub repository supply-chain & honeypot trust audit ($0.004 Base USDC)",
-          `${baseUrl}/api/repo-trust`
-        ),
-      },
-    ],
+    endpoints,
   };
 }
 
